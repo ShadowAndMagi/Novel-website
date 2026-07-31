@@ -3,31 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShadowAndMagi — Where white meets black to create beautiful shades of grey</title>
-<meta name="description" content="ShadowAndMagi is a free online reading space for fantasy fiction. Home of The Legend of the Seen and Unseen trilogy, beginning with Beneath the Borrowed Moons.">
-<meta name="author" content="ShadowAndMagi">
-<meta name="robots" content="index, follow">
-<meta name="google-site-verification" content="qGL3Mes0PHA-C4eKa7eya6V6KUp-XKsWoRcx_IZ9uUM" />
-<link rel="canonical" href="https://shadowandmagi.github.io/Novel-website">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://shadowandmagi.github.io/Novel-website">
-<meta property="og:title" content="ShadowAndMagi — Where white meets black to create beautiful shades of grey">
-<meta property="og:description" content="A free online reading space for fantasy fiction. Home of The Legend of the Seen and Unseen trilogy, beginning with Beneath the Borrowed Moons.">
-<meta property="og:image" content="https://shadowandmagi.github.io/Novel-website/geoffrey-baumbach-W3yv98ULimI-unsplash.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ShadowAndMagi — Where white meets black to create beautiful shades of grey">
-<meta name="twitter:description" content="A free online reading space for fantasy fiction. Home of The Legend of the Seen and Unseen trilogy, beginning with Beneath the Borrowed Moons.">
-<meta name="twitter:image" content="https://shadowandmagi.github.io/Novel-website/geoffrey-baumbach-W3yv98ULimI-unsplash.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "ShadowAndMagi",
-  "url": "https://shadowandmagi.github.io/Novel-website",
-  "description": "A free online reading space for fantasy fiction by ShadowAndMagi.",
-  "author": { "@type": "Person", "name": "ShadowAndMagi" }
-}
-</script>
+<title>ShadowAndMagi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -140,34 +116,27 @@ nav {
   position: relative; min-height: 90vh; overflow: hidden;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center;
-  background: #0E0B18;
+  background: radial-gradient(ellipse 130% 80% at 50% -5%, #2A2045 0%, #1A1428 50%, #14101F 100%);
 }
-.sky-photo {
-  position: absolute; inset: 0; z-index: 0;
-  background-image: url('geoffrey-baumbach-W3yv98ULimI-unsplash.jpg');
-  background-size: cover;
-  background-position: center 30%;
-  background-repeat: no-repeat;
+.stars {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, rgba(232,227,245,0.9), transparent),
+    radial-gradient(1px 1px at 90px 80px, rgba(232,227,245,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 160px 50px, rgba(201,168,118,0.8), transparent),
+    radial-gradient(1px 1px at 230px 120px, rgba(232,227,245,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 300px 20px, rgba(232,227,245,0.8), transparent),
+    radial-gradient(1px 1px at 40px 160px, rgba(155,135,196,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 340px 180px, rgba(232,227,245,0.9), transparent),
+    radial-gradient(1px 1px at 120px 200px, rgba(201,168,118,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 380px 100px, rgba(232,227,245,0.7), transparent),
+    radial-gradient(1px 1px at 60px 240px, rgba(232,227,245,0.5), transparent),
+    radial-gradient(1px 1px at 200px 280px, rgba(155,135,196,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 450px 60px, rgba(232,227,245,0.8), transparent);
+  background-repeat: repeat;
+  background-size: 500px 320px;
+  animation: drift 120s linear infinite;
 }
-.sky-photo::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(14,11,24,0.35) 0%,
-    rgba(14,11,24,0.25) 40%,
-    rgba(14,11,24,0.55) 75%,
-    rgba(14,11,24,0.85) 100%
-  );
-}
-.sky-attribution {
-  position: absolute; bottom: 0.75rem; right: 1rem; z-index: 3;
-  font-size: 0.68rem; color: rgba(232,227,245,0.35);
-  letter-spacing: 0.04em;
-}
-.sky-attribution a { color: rgba(232,227,245,0.35); text-decoration: none; }
-.sky-attribution a:hover { color: rgba(232,227,245,0.6); }
-.stars { display: none; }
 @keyframes drift { from { background-position: 0 0; } to { background-position: -500px 320px; } }
 @media (prefers-reduced-motion: reduce) { .stars { animation: none; } }
 .hero-inner { position: relative; z-index: 2; padding: 6rem 2rem; max-width: 700px; }
@@ -512,24 +481,22 @@ h1 .it { font-style: italic; color: var(--gold); }
   <!-- HOME PAGE -->
   <div id="page-home" class="page active">
     <div class="sky">
-      <div class="sky-photo"></div>
+      <div class="stars"></div>
       <div class="hero-inner">
         <div class="eyebrow">a quiet corner between dusk and dawn</div>
-        <h1>Where white meets black to create <span class="it">beautiful shades of grey</span></h1>
+        <h1>Stories written in the <span class="it">space</span> where shadow meets magic</h1>
+        <p class="hero-sub">I'm ShadowAndMagi — I write fantasy that lives in the in-between hours. This is where I share it, free for anyone who wants to read.</p>
         <div class="hero-cta">
           <button class="btn-hero" onclick="navigate('novels')">Start reading</button>
           <button class="btn-hero-ghost" onclick="navigate('about')">About the author</button>
         </div>
-      </div>
-      <div class="sky-attribution">
-        Photo by <a href="https://unsplash.com/@gbaumbach?utm_source=shadowandmagi" target="_blank" rel="noopener">Geoffrey Baumbach</a> on <a href="https://unsplash.com/?utm_source=shadowandmagi" target="_blank" rel="noopener">Unsplash</a>
       </div>
     </div>
     <hr class="divider">
     <div class="section">
       <div class="home-grid">
         <div class="author-card">
-          <div class="author-avatar">S&amp;M</div>
+          <div class="author-avatar">SM</div>
           <h3>Hello, reader</h3>
           <p id="author-bio">I've always believed stories should be free to find the people who need them. So that's what this place is — no paywalls, no chapter limits, just the work. New chapters go up as I finish them. Thank you for being here.</p>
         </div>
@@ -566,7 +533,7 @@ h1 .it { font-style: italic; color: var(--gold); }
   <!-- ABOUT PAGE -->
   <div id="page-about" class="page">
     <div class="sky" style="min-height:45vh;">
-      <div class="sky-photo"></div>
+      <div class="stars"></div>
       <div class="hero-inner" style="padding:4rem 2rem;">
         <div class="eyebrow">the author</div>
         <h1>Shadow<span class="it">And</span>Magi</h1>
@@ -685,6 +652,18 @@ h1 .it { font-style: italic; color: var(--gold); }
   </div>
 </div>
 
+<!-- EXIT MODAL -->
+<div class="modal-overlay" id="exit-modal">
+  <div class="modal" style="text-align:center;max-width:360px">
+    <h2>Leaving so soon?</h2>
+    <p class="modal-sub">Do you wish to leave the site?</p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;margin-top:1.25rem">
+      <button class="btn-ghost" onclick="cancelExit()">Stay</button>
+      <button class="btn-primary" onclick="confirmExit()">Leave</button>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
@@ -743,7 +722,7 @@ function onLogout() {
 function renderNav() {
   const el = document.getElementById('nav-auth');
   if (currentProfile) {
-    const initials = currentProfile.is_author ? 'S&M' : currentProfile.display_name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const initials = currentProfile.display_name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
     el.innerHTML = `
       <div class="avatar-sm" onclick="toggleUserMenu()" title="${currentProfile.display_name}">
         ${currentProfile.avatar_url ? `<img src="${currentProfile.avatar_url}" alt="">` : initials}
@@ -801,10 +780,36 @@ window.addEventListener('popstate', (e) => {
   }
 });
 
-// Prompt before leaving the site entirely
-window.addEventListener('beforeunload', (e) => {
-  e.preventDefault();
-  e.returnValue = '';
+// Custom exit confirmation modal
+let exitPending = false;
+function cancelExit() {
+  document.getElementById('exit-modal').classList.remove('open');
+  exitPending = false;
+  history.pushState(null, '', window.location.href);
+}
+function confirmExit() {
+  exitPending = true;
+  document.getElementById('exit-modal').classList.remove('open');
+  history.back();
+}
+window.addEventListener('popstate', (e) => {
+  if (exitPending) { exitPending = false; return; }
+  if (e.state) {
+    const { page, data } = e.state;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.navlinks a').forEach(a => a.classList.remove('active'));
+    const el = document.getElementById(`page-${page}`);
+    if (el) { el.classList.add('active'); window.scrollTo(0,0); }
+    const navEl = document.getElementById(`nav-${page}`);
+    if (navEl) navEl.classList.add('active');
+    if (page === 'novels') loadNovelsPage();
+    if (page === 'novel' && data) loadNovelDetail(data);
+    if (page === 'chapter' && data) loadChapter(data);
+    if (page === 'admin') loadAdminPage();
+  } else {
+    history.pushState(null, '', window.location.href);
+    document.getElementById('exit-modal').classList.add('open');
+  }
 });
 
 // ── NOTICES ──
@@ -891,13 +896,18 @@ async function loadNovelDetail(novelId) {
       <h3>Chapters</h3>
       ${!chapters || chapters.length === 0
         ? '<div class="empty-state"><p>No chapters yet — coming soon.</p></div>'
-        : chapters.map(c => `
-          <div class="chapter-item" onclick="navigate('chapter', '${c.id}')">
-            <span class="chapter-num">Ch. ${c.chapter_number}</span>
-            <span class="chapter-title">${escapeHtml(c.title)}</span>
-            ${c.characters ? `<span class="chapter-pov">${escapeHtml(c.characters.name)}</span>` : ''}
-          </div>
-        `).join('')}
+        : chapters.map(c => c.coming_soon
+          ? `<div class="chapter-item" style="opacity:0.5;cursor:default">
+              <span class="chapter-num">Ch. ${c.chapter_number}</span>
+              <span class="chapter-title">${escapeHtml(c.title)}</span>
+              <span class="chapter-pov" style="color:var(--lavender)">Coming soon</span>
+             </div>`
+          : `<div class="chapter-item" onclick="navigate('chapter', '${c.id}')">
+              <span class="chapter-num">Ch. ${c.chapter_number}</span>
+              <span class="chapter-title">${escapeHtml(c.title)}</span>
+              ${c.characters ? `<span class="chapter-pov">${escapeHtml(c.characters.name)}</span>` : ''}
+             </div>`
+        ).join('')}
     </div>
   `;
   renderNovelComments(novelId);
@@ -954,7 +964,7 @@ async function loadChapter(chapterId) {
       <div class="reader-chapter-num">Chapter ${chapter.chapter_number}</div>
     </div>
     <div class="reader-body" id="reader-body" style="font-family:${povFont};font-size:${fontSizes[readerFontSize]}">
-      ${chapter.content.split('\n\n').map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+      ${renderMarkdown(chapter.content)}
     </div>
     <div class="reader-nav">
       ${prev ? `<button onclick="navigate('chapter', '${prev.id}')">← Ch. ${prev.chapter_number}: ${escapeHtml(prev.title)}</button>` : '<span></span>'}
@@ -1043,7 +1053,7 @@ async function renderComments(containerId, novelId, chapterId) {
     return;
   }
   listEl.innerHTML = comments.map(c => {
-    const initials = c.profiles.is_author ? 'S&M' : c.profiles.display_name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const initials = c.profiles.display_name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
     const myReaction = userReactions[c.id];
     return `
       <div class="comment-card" id="comment-${c.id}">
@@ -1300,7 +1310,7 @@ async function openNovelForm(id) {
         ${(series||[]).map(s => `<option value="${s.id}" ${novel?.series_id === s.id ? 'selected' : ''}>${escapeHtml(s.title)}</option>`).join('')}
       </select>
     </div>
-    <div class="form-group"><label>Synopsis</label><textarea id="f-synopsis" rows="6">${novel ? escapeHtml(novel.synopsis||'') : ''}</textarea><p style="font-size:0.78rem;color:var(--lavender);margin-top:0.35rem">Formatting: **bold**, *italic*, blank line between paragraphs.</p></div>
+    <div class="form-group"><label>Synopsis</label><textarea id="f-synopsis" rows="4">${novel ? escapeHtml(novel.synopsis||'') : ''}</textarea></div>
     <div class="form-group"><label>Genre</label><input id="f-genre" value="${novel ? escapeHtml(novel.genre||'') : ''}"></div>
     <div class="form-group"><label>Cover image URL</label><input id="f-cover" value="${novel ? (novel.cover_url||'') : ''}"></div>
     <div class="form-group"><label>Status</label>
@@ -1308,6 +1318,7 @@ async function openNovelForm(id) {
         <option ${novel?.status === 'ongoing' ? 'selected' : ''}>ongoing</option>
         <option ${novel?.status === 'completed' ? 'selected' : ''}>completed</option>
         <option ${novel?.status === 'hiatus' ? 'selected' : ''}>hiatus</option>
+        <option ${novel?.status === 'coming soon' ? 'selected' : ''}>coming soon</option>
       </select>
     </div>
     <div class="form-group"><label>Sort order</label><input id="f-sort" type="number" value="${novel ? novel.sort_order : 0}"></div>
@@ -1462,11 +1473,27 @@ async function openChapterForm(id) {
       <input id="f-font" value="${chapter ? chapter.pov_font : 'Inter'}" placeholder="e.g. Cormorant Garamond">
       <p style="font-size:0.78rem;color:var(--lavender);margin-top:0.35rem">Overrides the character's default. Use any Google Font name.</p>
     </div>
-    <div class="form-group"><label>Content</label><textarea id="f-content" rows="12" style="font-size:0.9rem">${chapter ? escapeHtml(chapter.content) : ''}</textarea></div>
+    <div class="form-group">
+      <label>Content</label>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.5rem">
+        <button type="button" class="btn-sm" onclick="formatText('bold')" title="Bold"><b>B</b></button>
+        <button type="button" class="btn-sm" onclick="formatText('italic')" title="Italic"><i>I</i></button>
+        <button type="button" class="btn-sm" onclick="formatText('underline')" title="Underline"><u>U</u></button>
+        <button type="button" class="btn-sm" onclick="formatText('strikethrough')" title="Strikethrough"><s>S</s></button>
+        <button type="button" class="btn-sm" onclick="formatText('indent')" title="Indent paragraph">⇥ Indent</button>
+        <button type="button" class="btn-sm" onclick="formatText('separator')" title="Scene break">— Break</button>
+      </div>
+      <textarea id="f-content" rows="14" style="font-size:0.9rem;font-family:'Inter',sans-serif">${chapter ? escapeHtml(chapter.content) : ''}</textarea>
+      <p style="font-size:0.78rem;color:var(--lavender);margin-top:0.35rem">**bold**, *italic*, __underline__, ~~strikethrough~~, blank line between paragraphs.</p>
+    </div>
     <div class="form-group"><label>Private author note (only you see this)</label><input id="f-note" value="${chapter ? escapeHtml(chapter.author_note||'') : ''}" placeholder="e.g. post-tower, compact hand"></div>
     <div class="form-group" style="display:flex;align-items:center;gap:0.75rem">
       <input type="checkbox" id="f-published" style="width:auto" ${chapter?.published !== false ? 'checked' : ''}>
       <label for="f-published" style="text-transform:none;letter-spacing:0;font-size:0.9rem;margin:0">Published (visible to readers)</label>
+    </div>
+    <div class="form-group" style="display:flex;align-items:center;gap:0.75rem">
+      <input type="checkbox" id="f-coming-soon" style="width:auto" ${chapter?.coming_soon ? 'checked' : ''}>
+      <label for="f-coming-soon" style="text-transform:none;letter-spacing:0;font-size:0.9rem;margin:0">Coming soon (shows in list but not readable)</label>
     </div>
   `;
   formModalCallback = async () => {
@@ -1479,7 +1506,8 @@ async function openChapterForm(id) {
       pov_font: document.getElementById('f-font').value || 'Inter',
       content: document.getElementById('f-content').value,
       author_note: document.getElementById('f-note').value || null,
-      published: document.getElementById('f-published').checked
+      published: document.getElementById('f-published').checked,
+      coming_soon: document.getElementById('f-coming-soon').checked
     };
     if (id) await sb.from('chapters').update(payload).eq('id', id);
     else await sb.from('chapters').insert(payload);
@@ -1494,6 +1522,30 @@ function applyCharacterFont() {
   if (opt && opt.dataset.font) {
     document.getElementById('f-font').value = opt.dataset.font;
   }
+}
+
+function formatText(type) {
+  const ta = document.getElementById('f-content');
+  if (!ta) return;
+  const start = ta.selectionStart;
+  const end = ta.selectionEnd;
+  const selected = ta.value.substring(start, end);
+  const before = ta.value.substring(0, start);
+  const after = ta.value.substring(end);
+  let wrapped = '';
+  switch(type) {
+    case 'bold':        wrapped = `**${selected}**`; break;
+    case 'italic':      wrapped = `*${selected}*`; break;
+    case 'underline':   wrapped = `__${selected}__`; break;
+    case 'strikethrough': wrapped = `~~${selected}~~`; break;
+    case 'indent':      wrapped = `\u2003${selected}`; break;
+    case 'separator':   wrapped = `\n\n—\n\n`; break;
+    default: wrapped = selected;
+  }
+  ta.value = before + wrapped + after;
+  ta.selectionStart = start;
+  ta.selectionEnd = start + wrapped.length;
+  ta.focus();
 }
 
 async function deleteChapter(id) {
@@ -1553,8 +1605,11 @@ function renderMarkdown(str) {
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/__(.+?)__/g, '<u>$1</u>')
+    .replace(/~~(.+?)~~/g, '<s>$1</s>')
+    .replace(/^—$/gm, '<div style="text-align:center;color:var(--lavender);margin:1.5rem 0;letter-spacing:0.3em">— — —</div>')
     .split(/\n\n+/)
-    .map(p => `<p style="margin-bottom:1rem">${p.replace(/\n/g, '<br>')}</p>`)
+    .map(p => p.startsWith('<div') ? p : `<p style="margin-bottom:1rem">${p.replace(/\n/g,'<br>').replace(/\u2003/g,'&emsp;')}</p>`)
     .join('');
 }
 function formatDate(iso) {
