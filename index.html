@@ -785,27 +785,6 @@ function navigate(page, data) {
   history.pushState(state, '', `#${page}${data ? '/' + data : ''}`);
 }
 
-// Handle browser back/forward buttons
-window.addEventListener('popstate', (e) => {
-  if (e.state) {
-    // Navigate without pushing another history entry
-    const { page, data } = e.state;
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.navlinks a').forEach(a => a.classList.remove('active'));
-    const el = document.getElementById(`page-${page}`);
-    if (el) { el.classList.add('active'); window.scrollTo(0,0); }
-    const navEl = document.getElementById(`nav-${page}`);
-    if (navEl) navEl.classList.add('active');
-    if (page === 'novels') loadNovelsPage();
-    if (page === 'novel' && data) loadNovelDetail(data);
-    if (page === 'chapter' && data) loadChapter(data);
-    if (page === 'admin') loadAdminPage();
-  } else {
-    // No state means we're at the very first page — prompt before exit
-    history.pushState(null, '', window.location.href);
-  }
-});
-
 // Custom exit confirmation modal
 let exitPending = false;
 function cancelExit() {
@@ -1276,8 +1255,8 @@ function openSeriesForm(id) {
     `;
     formModalCallback = async () => {
       const payload = { title: document.getElementById('f-title').value, description: document.getElementById('f-desc').value, sort_order: parseInt(document.getElementById('f-sort').value)||0 };
-      if (id) await sb.from('series').update(payload).eq('id', id);
-      else await sb.from('series').insert(payload);
+      const { error } = id ? await sb.from('series').update(payload).eq('id', id) : await sb.from('series').insert(payload);
+      if (error) { showToast('Error: ' + error.message, 'error'); return; }
       closeFormModal(); loadAdminSeries(); loadNovelsPage(); showToast('Saved.', 'success');
     };
     document.getElementById('form-modal').classList.add('open');
@@ -1291,7 +1270,8 @@ function openSeriesForm(id) {
     `;
     formModalCallback = async () => {
       const payload = { title: document.getElementById('f-title').value, description: document.getElementById('f-desc').value, sort_order: parseInt(document.getElementById('f-sort').value)||0 };
-      await sb.from('series').insert(payload);
+      const { error } = await sb.from('series').insert(payload);
+      if (error) { showToast('Error: ' + error.message, 'error'); return; }
       closeFormModal(); loadAdminSeries(); loadNovelsPage(); showToast('Saved.', 'success');
     };
     document.getElementById('form-modal').classList.add('open');
@@ -1360,8 +1340,10 @@ async function openNovelForm(id) {
       status: document.getElementById('f-status').value,
       sort_order: parseInt(document.getElementById('f-sort').value)||0
     };
-    if (id) await sb.from('novels').update(payload).eq('id', id);
-    else await sb.from('novels').insert(payload);
+    const { error } = id
+      ? await sb.from('novels').update(payload).eq('id', id)
+      : await sb.from('novels').insert(payload);
+    if (error) { showToast('Error: ' + error.message, 'error'); return; }
     closeFormModal(); loadAdminNovels(); showToast('Saved.', 'success');
   };
   document.getElementById('form-modal').classList.add('open');
@@ -1533,10 +1515,11 @@ async function openChapterForm(id) {
       content: document.getElementById('f-content').value,
       author_note: document.getElementById('f-note').value || null,
       published: document.getElementById('f-published').checked,
-      coming_soon: document.getElementById('f-coming-soon').checked
     };
-    if (id) await sb.from('chapters').update(payload).eq('id', id);
-    else await sb.from('chapters').insert(payload);
+    const { error } = id
+      ? await sb.from('chapters').update(payload).eq('id', id)
+      : await sb.from('chapters').insert(payload);
+    if (error) { showToast('Error: ' + error.message, 'error'); return; }
     closeFormModal(); loadAdminChapters(); showToast('Saved.', 'success');
   };
   document.getElementById('form-modal').classList.add('open');
