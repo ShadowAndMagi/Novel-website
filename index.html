@@ -29,7 +29,10 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"></noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
@@ -490,9 +493,9 @@ h1 .it { font-style: italic; color: var(--gold); }
 <nav>
   <div class="wordmark" onclick="navigate('home')">Shadow<em>And</em>Magi</div>
   <ul class="navlinks">
-    <li><a id="nav-home" class="active" onclick="navigate('home')">Home</a></li>
-    <li><a id="nav-novels" onclick="navigate('novels')">Novels</a></li>
-    <li><a id="nav-about" onclick="navigate('about')">About</a></li>
+    <li><a id="nav-home" class="active" href="#home" onclick="navigate('home');return false;">Home</a></li>
+    <li><a id="nav-novels" href="#novels" onclick="navigate('novels');return false;">Novels</a></li>
+    <li><a id="nav-about" href="#about" onclick="navigate('about');return false;">About</a></li>
   </ul>
   <div class="nav-auth" id="nav-auth">
     <button class="btn-ghost" onclick="openAuth('signin')">Sign in</button>
@@ -578,11 +581,11 @@ h1 .it { font-style: italic; color: var(--gold); }
       <div>
         <div class="admin-nav">
           <h3>Admin</h3>
-          <a class="admin-link active" onclick="showAdminPanel('series')">Series</a>
-          <a class="admin-link" onclick="showAdminPanel('novels')">Novels</a>
-          <a class="admin-link" onclick="showAdminPanel('characters')">Characters</a>
-          <a class="admin-link" onclick="showAdminPanel('chapters')">Chapters</a>
-          <a class="admin-link" onclick="showAdminPanel('notices')">Notice Board</a>
+          <a class="admin-link active" href="#admin-series" onclick="showAdminPanel('series');return false;">Series</a>
+          <a class="admin-link" href="#admin-novels" onclick="showAdminPanel('novels');return false;">Novels</a>
+          <a class="admin-link" href="#admin-characters" onclick="showAdminPanel('characters');return false;">Characters</a>
+          <a class="admin-link" href="#admin-chapters" onclick="showAdminPanel('chapters');return false;">Chapters</a>
+          <a class="admin-link" href="#admin-notices" onclick="showAdminPanel('notices');return false;">Notice Board</a>
         </div>
       </div>
       <div>
