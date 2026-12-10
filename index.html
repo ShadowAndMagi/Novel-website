@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShadowAndMagi — Where white meets black to create beautiful shades of grey</title>
-<meta name="description" content="ShadowAndMagi is a free online reading space for fantasy fiction. Home of The Legend of the Seen and Unseen trilogy, beginning with Beneath the Borrowed Moons.">
+<title>Beneath The Borrowed Moons – Dark Progression Fantasy Web Novel | ShadowAndMagi</title>
+<meta name="description" content="Read Beneath The Borrowed Moons free online: a dark progression fantasy web novel, Book 1 of The Legend of the Seen and Unseen. A princess and a prince, each fighting for their own goals. New chapters every Friday.">
 <meta name="author" content="ShadowAndMagi">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="qGL3Mes0PHA-C4eKa7eya6V6KUp-XKsWoRcx_IZ9uUM" />
 <link rel="canonical" href="https://shadowandmagi.github.io/Novel-website">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shadowandmagi.github.io/Novel-website">
-<meta property="og:title" content="ShadowAndMagi — Where white meets black to create beautiful shades of grey">
-<meta property="og:description" content="A free online reading space for fantasy fiction. Home of The Legend of the Seen and Unseen trilogy, beginning with Beneath the Borrowed Moons.">
+<meta property="og:title" content="Beneath The Borrowed Moons – Dark Progression Fantasy Web Novel">
+<meta property="og:description" content="A dark progression fantasy web novel, Book 1 of The Legend of the Seen and Unseen. Free to read, new chapters every Friday.">
 <meta property="og:image" content="https://shadowandmagi.github.io/Novel-website/geoffrey-baumbach-W3yv98ULimI-unsplash.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ShadowAndMagi — Where white meets black to create beautiful shades of grey">
-<meta name="twitter:description" content="A free online reading space for fantasy fiction. Home of The Legend of the Seen and Unseen trilogy, beginning with Beneath the Borrowed Moons.">
+<meta name="twitter:title" content="Beneath The Borrowed Moons – Dark Progression Fantasy Web Novel">
+<meta name="twitter:description" content="A dark progression fantasy web novel, Book 1 of The Legend of the Seen and Unseen. Free to read, new chapters every Friday.">
 <meta name="twitter:image" content="https://shadowandmagi.github.io/Novel-website/geoffrey-baumbach-W3yv98ULimI-unsplash.jpg">
 <script type="application/ld+json">
 {
@@ -24,7 +24,7 @@
   "@type": "WebSite",
   "name": "ShadowAndMagi",
   "url": "https://shadowandmagi.github.io/Novel-website",
-  "description": "A free online reading space for fantasy fiction by ShadowAndMagi.",
+  "description": "Home of Beneath The Borrowed Moons, a dark progression fantasy web novel by ShadowAndMagi.",
   "author": { "@type": "Person", "name": "ShadowAndMagi" }
 }
 </script>
@@ -772,7 +772,9 @@ function renderNav() {
 }
 
 // ── NAVIGATION ──
+function closeFontPanel() { const p = document.getElementById('font-panel'); if (p) p.classList.remove('open'); }
 function navigate(page, data) {
+  closeFontPanel();
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.navlinks a').forEach(a => a.classList.remove('active'));
   const el = document.getElementById(`page-${page}`);
@@ -802,6 +804,7 @@ function confirmExit() {
 }
 window.addEventListener('popstate', (e) => {
   if (exitPending) { exitPending = false; return; }
+  closeFontPanel();
   if (e.state) {
     const { page, data } = e.state;
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -1518,6 +1521,7 @@ async function openChapterForm(id) {
       content: document.getElementById('f-content').value,
       author_note: document.getElementById('f-note').value || null,
       published: document.getElementById('f-published').checked,
+      coming_soon: document.getElementById('f-coming-soon').checked,
     };
     const { error } = id
       ? await sb.from('chapters').update(payload).eq('id', id)
