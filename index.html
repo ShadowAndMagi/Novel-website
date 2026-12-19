@@ -516,7 +516,6 @@ h1 .it { font-style: italic; color: var(--gold); }
           <button class="btn-hero" onclick="navigate('novels')">Start reading</button>
           <button class="btn-hero-ghost" onclick="navigate('about')">About the author</button>
         </div>
-        <p style="margin-top:1.5rem;font-size:.9rem"><a href="read/" style="color:var(--gold)">Read Beneath The Borrowed Moons — dark progression fantasy web novel →</a></p>
       </div>
       <div class="sky-attribution">
         Photo by <a href="https://unsplash.com/@gbaumbach?utm_source=shadowandmagi" target="_blank" rel="noopener">Geoffrey Baumbach</a> on <a href="https://unsplash.com/?utm_source=shadowandmagi" target="_blank" rel="noopener">Unsplash</a>
@@ -752,7 +751,7 @@ const readerFontOptions = [
   });
   await loadNotices();
   const m = location.hash.match(/^#(novel|chapter)\/([0-9a-f-]{36})$/i);
-  if (m && await goStatic(m[1].toLowerCase(), m[2])) return;
+  if (m) { if (await goStatic(m[1].toLowerCase(), m[2])) return; navigate(m[1].toLowerCase(), m[2], true); return; }
   const hp = location.hash.replace('#','').split('/')[0];
   navigate(['novels','about'].includes(hp) ? hp : 'home');
 })();
@@ -795,22 +794,27 @@ function renderNav() {
 // ── NAVIGATION ──
 function closeFontPanel() { const p = document.getElementById('font-panel'); if (p) p.classList.remove('open'); }
 const SITE_BASE = 'https://shadowandmagi.github.io/Novel-website';
+const slugify = t => String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 async function goStatic(page, id) {
   try {
+    let url;
     if (page === 'novel') {
-      const { data: n } = await sb.from('novels').select('slug').eq('id', id).single();
-      if (n && n.slug) { location.href = `${SITE_BASE}/read/${n.slug}/`; return true; }
+      const { data: n } = await sb.from('novels').select('slug, title').eq('id', id).single();
+      if (n) url = `${SITE_BASE}/read/${n.slug || slugify(n.title)}/`;
     } else {
-      const { data: c } = await sb.from('chapters').select('slug, novels(slug)').eq('id', id).single();
-      if (c && c.slug && c.novels) { location.href = `${SITE_BASE}/read/${c.novels.slug}/${c.slug}/`; return true; }
+      const { data: c } = await sb.from('chapters').select('slug, novels(slug, title)').eq('id', id).single();
+      if (c && c.slug && c.novels) url = `${SITE_BASE}/read/${c.novels.slug || slugify(c.novels.title)}/${c.slug}/`;
     }
-  } catch (e) {}
-  return false;
+    if (!url) return false;
+    const r = await fetch(url, { method: 'HEAD' });   // only redirect if the static page really exists
+    if (!r.ok) return false;
+    location.href = url; return true;
+  } catch (e) { return false; }
 }
 function toggleUserMenu() {}
-function navigate(page, data) {
-  if ((page === 'novel' || page === 'chapter') && data) {
-    goStatic(page, data).then(ok => { if (!ok) showToast('Could not open that page.', 'error'); });
+function navigate(page, data, noStatic) {
+  if (!noStatic && (page === 'novel' || page === 'chapter') && data) {
+    goStatic(page, data).then(ok => { if (!ok) navigate(page, data, true); });
     return;
   }
   closeFontPanel();
@@ -844,7 +848,6 @@ function confirmExit() {
 window.addEventListener('popstate', (e) => {
   if (exitPending) { exitPending = false; return; }
   closeFontPanel();
-  if (e.state && (e.state.page === 'novel' || e.state.page === 'chapter')) { navigate('home'); return; }
   if (e.state) {
     const { page, data } = e.state;
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
