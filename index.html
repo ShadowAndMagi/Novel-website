@@ -635,24 +635,41 @@ h1 .it { font-style: italic; color: var(--gold); }
 <div class="modal-overlay" id="auth-modal">
   <div class="modal">
     <button class="modal-close" onclick="closeAuth()">✕</button>
-    <h2 id="auth-title">Welcome back</h2>
-    <p class="modal-sub" id="auth-sub">Sign in to join the conversation.</p>
+    <h2 id="auth-title">Welcome</h2>
+    <p class="modal-sub" id="auth-sub">Enter your email and we'll send you a sign-in code.</p>
     <div class="error-msg" id="auth-error"></div>
-    <div id="auth-name-group" class="form-group" style="display:none">
-      <label>Display name</label>
-      <input type="text" id="auth-name" placeholder="How you'll appear to others">
+
+    <!-- STEP 1: email (+ name if first time) -->
+    <div id="auth-step-1">
+      <div id="auth-name-group" class="form-group" style="display:none">
+        <label>Display name</label>
+        <input type="text" id="auth-name" placeholder="How you'll appear to others">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="auth-email" placeholder="your@email.com" onkeydown="if(event.key==='Enter')sendOtp()">
+      </div>
+      <button class="btn-primary" style="width:100%;padding:0.75rem" onclick="sendOtp()">Send code</button>
+      <div class="modal-footer" id="auth-toggle">
+        New here? <button onclick="toggleAuthName()">Set a display name first</button>
+      </div>
     </div>
-    <div class="form-group">
-      <label>Email</label>
-      <input type="email" id="auth-email" placeholder="your@email.com">
-    </div>
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" id="auth-password" placeholder="••••••••">
-    </div>
-    <button class="btn-primary" style="width:100%;padding:0.75rem" id="auth-submit" onclick="submitAuth()">Sign in</button>
-    <div class="modal-footer" id="auth-toggle">
-      Don't have an account? <button onclick="toggleAuth()">Join for free</button>
+
+    <!-- STEP 2: OTP code entry -->
+    <div id="auth-step-2" style="display:none">
+      <p style="color:var(--lavender);font-size:0.88rem;margin-bottom:1.25rem">
+        A 6-digit code was sent to <strong id="auth-email-display"></strong>. Enter it below.
+      </p>
+      <div class="form-group">
+        <label>Code</label>
+        <input type="text" id="auth-otp" placeholder="123456" maxlength="6" inputmode="numeric"
+          style="font-size:1.4rem;letter-spacing:0.3em;text-align:center"
+          onkeydown="if(event.key==='Enter')verifyOtp()">
+      </div>
+      <button class="btn-primary" style="width:100%;padding:0.75rem" onclick="verifyOtp()">Verify code</button>
+      <div class="modal-footer">
+        Wrong email? <button onclick="resetOtpFlow()">Go back</button>
+      </div>
     </div>
   </div>
 </div>
@@ -734,7 +751,10 @@ const readerFontOptions = [
     else onLogout();
   });
   await loadNotices();
-  navigate('home');
+  const m = location.hash.match(/^#(novel|chapter)\/([0-9a-f-]{36})$/i);
+  if (m && await goStatic(m[1].toLowerCase(), m[2])) return;
+  const hp = location.hash.replace('#','').split('/')[0];
+  navigate(['novels','about'].includes(hp) ? hp : 'home');
 })();
 
 async function onLogin(user) {
@@ -774,7 +794,25 @@ function renderNav() {
 
 // ── NAVIGATION ──
 function closeFontPanel() { const p = document.getElementById('font-panel'); if (p) p.classList.remove('open'); }
+const SITE_BASE = 'https://shadowandmagi.github.io/Novel-website';
+async function goStatic(page, id) {
+  try {
+    if (page === 'novel') {
+      const { data: n } = await sb.from('novels').select('slug').eq('id', id).single();
+      if (n && n.slug) { location.href = `${SITE_BASE}/read/${n.slug}/`; return true; }
+    } else {
+      const { data: c } = await sb.from('chapters').select('slug, novels(slug)').eq('id', id).single();
+      if (c && c.slug && c.novels) { location.href = `${SITE_BASE}/read/${c.novels.slug}/${c.slug}/`; return true; }
+    }
+  } catch (e) {}
+  return false;
+}
+function toggleUserMenu() {}
 function navigate(page, data) {
+  if ((page === 'novel' || page === 'chapter') && data) {
+    goStatic(page, data).then(ok => { if (!ok) showToast('Could not open that page.', 'error'); });
+    return;
+  }
   closeFontPanel();
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.navlinks a').forEach(a => a.classList.remove('active'));
@@ -806,6 +844,7 @@ function confirmExit() {
 window.addEventListener('popstate', (e) => {
   if (exitPending) { exitPending = false; return; }
   closeFontPanel();
+  if (e.state && (e.state.page === 'novel' || e.state.page === 'chapter')) { navigate('home'); return; }
   if (e.state) {
     const { page, data } = e.state;
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -1175,44 +1214,58 @@ async function deleteComment(commentId, novelId, chapterId, containerId) {
   showToast('Comment deleted.', 'success');
 }
 
-// ── AUTH ──
+// ── AUTH (OTP) ──
 function openAuth(mode) {
   authMode = mode;
   document.getElementById('auth-modal').classList.add('open');
   document.getElementById('auth-error').classList.remove('show');
-  updateAuthUI();
+  resetOtpFlow();
 }
 function closeAuth() { document.getElementById('auth-modal').classList.remove('open'); }
-function toggleAuth() { authMode = authMode === 'signin' ? 'signup' : 'signin'; updateAuthUI(); }
-function updateAuthUI() {
-  const isSignup = authMode === 'signup';
-  document.getElementById('auth-title').textContent = isSignup ? 'Join for free' : 'Welcome back';
-  document.getElementById('auth-sub').textContent = isSignup ? 'Create an account to comment and subscribe.' : 'Sign in to join the conversation.';
-  document.getElementById('auth-submit').textContent = isSignup ? 'Create account' : 'Sign in';
-  document.getElementById('auth-name-group').style.display = isSignup ? 'block' : 'none';
-  document.getElementById('auth-toggle').innerHTML = isSignup
-    ? 'Already have an account? <button onclick="toggleAuth()">Sign in</button>'
-    : "Don't have an account? <button onclick=\"toggleAuth()\">Join for free</button>";
+
+function toggleAuthName() {
+  const ng = document.getElementById('auth-name-group');
+  const isShowing = ng.style.display !== 'none';
+  ng.style.display = isShowing ? 'none' : 'block';
+  document.getElementById('auth-toggle').innerHTML = isShowing
+    ? 'New here? <button onclick="toggleAuthName()">Set a display name first</button>'
+    : 'Already have an account? <button onclick="toggleAuthName()">Hide name field</button>';
 }
-async function submitAuth() {
+
+function resetOtpFlow() {
+  document.getElementById('auth-step-1').style.display = 'block';
+  document.getElementById('auth-step-2').style.display = 'none';
+  document.getElementById('auth-error').classList.remove('show');
+  document.getElementById('auth-otp').value = '';
+}
+
+async function sendOtp() {
   const email = document.getElementById('auth-email').value.trim();
-  const password = document.getElementById('auth-password').value;
   const errEl = document.getElementById('auth-error');
   errEl.classList.remove('show');
-  if (authMode === 'signup') {
-    const name = document.getElementById('auth-name').value.trim();
-    if (!name) { errEl.textContent = 'Please enter a display name.'; errEl.classList.add('show'); return; }
-    const { error } = await sb.auth.signUp({ email, password, options: { data: { display_name: name } } });
-    if (error) { errEl.textContent = error.message; errEl.classList.add('show'); return; }
-    showToast('Account created! Check your email to confirm.', 'success');
-    closeAuth();
-  } else {
-    const { error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) { errEl.textContent = error.message; errEl.classList.add('show'); return; }
-    showToast('Signed in.', 'success');
-    closeAuth();
-  }
+  if (!email) { errEl.textContent = 'Please enter your email.'; errEl.classList.add('show'); return; }
+  const name = document.getElementById('auth-name').value.trim();
+  const options = name ? { data: { display_name: name } } : {};
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, ...options } });
+  if (error) { errEl.textContent = error.message; errEl.classList.add('show'); return; }
+  document.getElementById('auth-email-display').textContent = email;
+  document.getElementById('auth-step-1').style.display = 'none';
+  document.getElementById('auth-step-2').style.display = 'block';
+  showToast('Code sent! Check your inbox.', 'success');
 }
+
+async function verifyOtp() {
+  const email = document.getElementById('auth-email').value.trim();
+  const token = document.getElementById('auth-otp').value.trim();
+  const errEl = document.getElementById('auth-error');
+  errEl.classList.remove('show');
+  if (token.length < 6) { errEl.textContent = 'Please enter the full 6-digit code.'; errEl.classList.add('show'); return; }
+  const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
+  if (error) { errEl.textContent = 'Invalid or expired code. Try requesting a new one.'; errEl.classList.add('show'); return; }
+  showToast('Signed in!', 'success');
+  closeAuth();
+}
+
 async function signOut() { await sb.auth.signOut(); showToast('Signed out.', 'success'); navigate('home'); }
 
 // ── ADMIN ──
